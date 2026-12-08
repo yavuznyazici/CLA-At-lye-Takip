@@ -1,0 +1,34 @@
+name: atolye_gunluk
+description: "Atölye Günlük - teknik ekipler için çevrimdışı arıza, iş ve not takibi."
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  sqflite: ^2.4.2
+  sqflite_common: ^2.5.6
+  path: ^1.9.0
+  image_picker: ^1.2.0
+  share_plus: ^13.0.0
+  image: ^4.5.0
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.3.6
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/app_icon.png
