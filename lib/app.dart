@@ -52,12 +52,13 @@ class _AtolyeAppState extends State<AtolyeApp> with WidgetsBindingObserver {
   Future<_Services> _open() async {
     // Uygulamaya özel, kalıcı klasör (/data/data/<paket>/databases).
     final root = await getDatabasesPath();
+    // Takılma olursa sonsuz dönmek yerine hata ve "Tekrar dene" gösterilir.
     final database = await AppDatabase.open(
       databaseFactory,
       p.join(root, AppDatabase.fileName),
-    );
+    ).timeout(const Duration(seconds: 40));
     final repository = RecordsRepository(database);
-    await repository.sync();
+    await repository.sync().timeout(const Duration(seconds: 40));
     _repository = repository;
     // Bildirimler arka planda başlar; uygulamanın açılışını geciktirmez.
     final reminders = _reminders ??= _startReminders();
@@ -132,8 +133,12 @@ class _AtolyeAppState extends State<AtolyeApp> with WidgetsBindingObserver {
     future: _services,
     builder: (context, snapshot) {
       final services = snapshot.data;
+      // navigatorKey yalnızca asıl uygulamada kullanılır. Açılış ekranındaki
+      // MaterialApp aynı anahtarı taşırsa Flutter eski Navigator'ı (ve içindeki
+      // açılış ekranını) yeni uygulamaya taşır ve ekran sonsuza dek açılışta
+      // kalır.
       final app = MaterialApp(
-        navigatorKey: _navigatorKey,
+        navigatorKey: services != null ? _navigatorKey : null,
         title: 'Atölye Günlük',
         debugShowCheckedModeBanner: false,
         theme: buildAppTheme(),
